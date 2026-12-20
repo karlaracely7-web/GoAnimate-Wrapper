@@ -1,5 +1,13 @@
 {
 	"voices": {
+		"danny": {
+			"country": "US",
+			"language": "en",
+			"gender": "M",
+			"source": "elevenlabs",
+			"arg": "d3fb1b0a186548fb9ea6bb7f64a34afa",
+			"desc": "Danny"
+		},
 		"ella": {
 			"country": "US",
 			"language": "en",

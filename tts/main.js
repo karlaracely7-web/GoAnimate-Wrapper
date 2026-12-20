@@ -17,6 +17,42 @@ module.exports = (voiceName, text) => {
 	return new Promise(async (res, rej) => {
 		const voice = voices[voiceName];
 		switch (voice.source) {
+			case "elevenlabs": {
+				if (!process.env.ELEVENLABS_API_KEY) {
+					rej(new Error("ELEVENLABS_API_KEY is not configured"));
+					break;
+				}
+				const req = https.request(
+					{
+						hostname: "api.elevenlabs.io",
+						path: `/v1/text-to-speech/${encodeURIComponent(voice.arg)}/stream`,
+						method: "POST",
+						headers: {
+							"Accept": "audio/mpeg",
+							"Content-Type": "application/json",
+							"xi-api-key": process.env.ELEVENLABS_API_KEY,
+						},
+					},
+					(r) => {
+						var buffers = [];
+						r.on("data", (d) => buffers.push(d));
+						r.on("end", () => res(Buffer.concat(buffers)));
+						r.on("error", rej);
+					}
+				);
+				req.on("error", rej);
+				req.end(
+					JSON.stringify({
+						text,
+						model_id: "eleven_multilingual_v2",
+						voice_settings: {
+							stability: 0.5,
+							similarity_boost: 0.75,
+						},
+					})
+				);
+				break;
+			}
 			case "nextup": {
 				https.get("https://nextup.com/ivona/index.html", (r) => {
 					var q = qs.encode({
