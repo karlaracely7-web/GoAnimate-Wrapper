@@ -6,6 +6,7 @@ To access this service, install [Node.JS](https://nodejs.org/en/) then clone/dow
 cd "{PATH}\GoAnimate-Wrapper-master"
 npm install
 npm start
+npm build
 ```
 **When done, go to your web browser and navigate to `localhost`.**
 
